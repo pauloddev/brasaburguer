@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brasa Burguer · Hambúrguer artesanal na brasa em Boiçucanga</title>
+<meta name="description" content="Hambúrgueres 100% artesanais na churrasqueira a brasa. Delivery pelo WhatsApp em Boiçucanga, todos os dias das 19h à 1h.">
+<meta name="theme-color" content="#0a0605">
+<meta property="og:title" content="Brasa Burguer · Feito na brasa">
+<meta property="og:description" content="Peça pelo WhatsApp. Todos os dias das 19h à 1h.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githubusercontent.com/pauloddev/brasaburguer/main/capa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/pauloddev/brasaburguer/main/capa.jpg">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--fogo:#ff7a00;--brasa:#ff3d0a;--ouro:#ffb21a;--txt:#f6efe9;--sub:#c4b5ab;--card:rgba(24,16,13,.88)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#0a0605;scroll-behavior:smooth}
+body{font-family:Barlow,system-ui,sans-serif;color:var(--txt);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+#fx{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:28px 18px 190px}
+h1,h2{font-family:'Russo One',Impact,sans-serif;font-weight:400;text-transform:uppercase}
+.topo{text-align:center}
+.logo{width:min(230px,62vw);aspect-ratio:1;border-radius:50%;display:block;margin:0 auto;animation:brilho 2.6s ease-in-out infinite alternate}
+@keyframes brilho{from{box-shadow:0 0 18px rgba(255,90,0,.3)}to{box-shadow:0 0 46px rgba(255,110,0,.7)}}
+h1{font-size:clamp(26px,7.6vw,34px);line-height:1.1;margin-top:20px}
+h1 span{display:block;background:linear-gradient(90deg,var(--ouro),var(--brasa));-webkit-background-clip:text;background-clip:text;color:transparent}
+.topo p{color:var(--sub);margin:10px auto 0;line-height:1.45;max-width:36ch}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid rgba(255,122,0,.35);font-size:14px;font-weight:500}
+.status i{width:8px;height:8px;border-radius:50%;background:#8a7a72}
+.status.on i{background:#35e06a;box-shadow:0 0 8px #35e06a}
+.links{display:grid;gap:11px;margin-top:22px}
+.btn{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;min-height:66px;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid rgba(255,122,0,.3);color:var(--txt);text-decoration:none;text-align:center;transition:transform .15s,border-color .15s}
+.btn svg{width:26px;height:26px;margin:0 auto;fill:none;stroke:var(--ouro);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn b{display:block;font-size:17px}
+.btn small{display:block;color:var(--sub);font-size:13.5px}
+.btn:hover{transform:translateY(-2px);border-color:var(--fogo)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.btn.zap{background:linear-gradient(100deg,#ff9500,#e83200);border:0;color:#fff;box-shadow:0 8px 28px rgba(255,80,0,.4)}
+.btn.zap svg{stroke:#fff}.btn.zap small{color:#fff}
+.selos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.selo{background:var(--card);border-radius:14px;padding:14px 10px;text-align:center;border:1px solid rgba(255,255,255,.07)}
+.selo b{display:block;font-family:'Russo One',Impact,sans-serif;font-weight:400;color:var(--ouro);font-size:19px}
+.selo span{color:var(--sub);font-size:13.5px}
+h2{font-size:21px;text-align:center;margin:34px 0 14px}
+.carrossel{position:relative;margin:0 -18px}
+.videos{position:relative;overflow:hidden;aspect-ratio:1/.975;touch-action:pan-y;cursor:grab}
+.videos video{position:absolute;top:0;left:11%;width:78%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#160e0b;border:1px solid rgba(255,122,0,.35);transition:transform .45s ease,opacity .45s}
+.seta{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,178,26,.6);background:rgba(10,6,5,.82);color:var(--ouro);display:grid;place-items:center;cursor:pointer}
+.seta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.seta:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.seta.ant{left:8px}.seta.prox{right:8px}
+.fim{margin-top:28px;text-align:center}
+.fim .btn{margin-bottom:18px}
+footer{text-align:center;color:var(--sub);font-size:13.5px;margin-top:18px;line-height:1.6;text-shadow:0 1px 4px #000}
+@media(min-width:900px){
+ main{max-width:1040px;padding-top:48px}
+ .hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch}
+ .topo{display:flex;flex-direction:column;justify-content:center;align-items:center}
+ .logo{width:300px}
+ .links{margin-top:0}
+ .selos{grid-template-columns:repeat(4,1fr)}
+ .carrossel{margin:0;padding:0 56px}
+ .videos{aspect-ratio:auto;height:370px}
+ .videos video{left:calc((100% - 36px)/3 + 18px);width:calc((100% - 36px)/3);height:100%}
+ .seta.ant{left:0}.seta.prox{right:0}
+ .fim{max-width:460px;margin-left:auto;margin-right:auto}
+}
+@media(prefers-reduced-motion:reduce){.logo{animation:none}#fx{display:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<div class="hero">
+ <header class="topo">
+  <img class="logo" src="logo.jpg" alt="Logo Brasa Burguer">
+  <h1>Hambúrguer artesanal <span>feito na brasa</span></h1>
+  <p>Qualidade é prioridade. Blends de 100g ou 150g na churrasqueira a brasa, e porções pra completar.</p>
+  <div class="status" id="status"><i></i><span>Todos os dias, das 19h à 1h</span></div>
+ </header>
+ <nav class="links" aria-label="Links">
+  <a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/5512988312155?text=Ol%C3%A1%2C%20Brasa%20Burguer!%20Quero%20fazer%20um%20pedido%20%F0%9F%8D%94%F0%9F%94%A5">
+   <svg viewBox="0 0 24 24"><path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2.2-1-1 1c-1.2-.4-2.3-1.500-2.700-2.700l1-1-1-2.200z"/></svg>
+   <span><b>Pedir pelo WhatsApp</b><small>Delivery · (12) 98831-2155</small></span></a>
+  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5512988312155?text=Ol%C3%A1!%20Pode%20me%20enviar%20o%20card%C3%A1pio%3F">
+   <svg viewBox="0 0 24 24"><path d="M4 11a8 6 0 0 1 16 0zM3 14.500h18M5 18h14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg>
+   <span><b>Ver o cardápio</b><small>Burgers e porções</small></span></a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Brasa+Burguer%2C+R.+Di%C3%B3genes+de+Mattos%2C+174%2C+Boi%C3%A7ucanga%2C+S%C3%A3o+Sebasti%C3%A3o+-+SP">
+   <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+   <span><b>Como chegar</b><small>R. Diógenes de Mattos, 174 · Boiçucanga</small></span></a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/brasaburguerfood/">
+   <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/></svg>
+   <span><b>Instagram</b><small>@brasaburguerfood</small></span></a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=Brasa+Burguer+R.+Di%C3%B3genes+de+Mattos+174+Boi%C3%A7ucanga">
+   <svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.900-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100-4.400-4.300 6.100-.900z"/></svg>
+   <span><b>4,9 ★ no Google</b><small>Veja as avaliações</small></span></a>
+ </nav>
+</div>
+
+<section class="selos" aria-label="Diferenciais">
+ <div class="selo"><b>100%</b><span>artesanal</span></div>
+ <div class="selo"><b>NA BRASA</b><span>sabor de churrasqueira</span></div>
+ <div class="selo"><b>100g | 150g</b><span>você escolhe o blend</span></div>
+ <div class="selo"><b>PORÇÕES</b><span>pra completar</span></div>
+</section>
+
+<h2>Direto da brasa 🔥</h2>
+<div class="carrossel">
+ <button class="seta ant" type="button" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="videos">
+ <video src="v1.mp4" poster="v1.jpg" muted loop playsinline preload="none" aria-label="Blends na grelha"></video>
+ <video src="v2.mp4" poster="v2.jpg" muted loop playsinline preload="none" aria-label="Carnes e bacon na brasa"></video>
+ <video src="v3.mp4" poster="v3.jpg" muted loop playsinline preload="none" aria-label="Queijo derretendo sobre os blends"></video>
+ <video src="v1.mp4" poster="v1.jpg" muted loop playsinline preload="none" aria-label="Blends na grelha"></video>
+ <video src="v2.mp4" poster="v2.jpg" muted loop playsinline preload="none" aria-label="Carnes e bacon na brasa"></video>
+ <video src="v3.mp4" poster="v3.jpg" muted loop playsinline preload="none" aria-label="Queijo derretendo sobre os blends"></video>
+</div>
+ <button class="seta prox" type="button" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div class="fim">
+ <h2>Bateu a fome?</h2>
+ <a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/5512988312155?text=Ol%C3%A1%2C%20Brasa%20Burguer!%20Quero%20fazer%20um%20pedido%20%F0%9F%8D%94%F0%9F%94%A5">
+  <svg viewBox="0 0 24 24"><path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 8 19.5L3 21z"/></svg>
+  <span><b>Pedir agora</b><small>Chama no WhatsApp</small></span></a>
+</div>
+<footer>Brasa Burguer · Boiçucanga, São Sebastião - SP<br>Todos os dias, das 19h à 1h</footer>
+</main>
+<script>
+(function(){
+ function status(){
+  var h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'America/Sao_Paulo'}).format(new Date());
+  var on=h>=19||h<1,el=document.getElementById('status');
+  el.classList.toggle('on',on);
+  el.lastElementChild.textContent=on?'Aberto agora · até 1h':'Fechado agora · abre às 19h';
+ }
+ status();setInterval(status,60000);
+
+ var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var box=document.querySelector('.videos'),vs=[].slice.call(box.children),n=vs.length,cur=0,visivel=false,pos=[];
+ function mostra(){
+  vs.forEach(function(v,i){
+   var k=((i-cur)%n+n+2)%n-2,salto=pos[i]!==undefined&&Math.abs(k-pos[i])>1;
+   v.style.transition=salto?'none':'';
+   v.style.transform='translateX(calc('+k*100+'% + '+k*(innerWidth<900?10:18)+'px))';
+   v.style.opacity=Math.abs(k)>1?0:1;
+   pos[i]=k;
+   if(visivel&&!calmo&&Math.abs(k)<2){var p=v.play();if(p)p.catch(function(){})}else v.pause();
+  });
+ }
+ function anda(d){cur=(cur+d+n)%n;mostra()}
+ document.querySelector('.seta.ant').onclick=function(){anda(-1)};
+ document.querySelector('.seta.prox').onclick=function(){anda(1)};
+ var x0=null;
+ box.addEventListener('pointerdown',function(e){x0=e.clientX});
+ box.addEventListener('pointerup',function(e){if(x0!==null&&Math.abs(e.clientX-x0)>40)anda(e.clientX<x0?1:-1);x0=null});
+ box.addEventListener('pointercancel',function(){x0=null});
+ addEventListener('resize',mostra);
+ if(calmo)vs.forEach(function(v){v.controls=true});
+ if('IntersectionObserver'in window)new IntersectionObserver(function(e){visivel=e[0].isIntersecting;mostra()},{threshold:.3}).observe(box);
+ else visivel=true;
+ mostra();
+ if(calmo)return;
+
+ var c=document.getElementById('fx'),x=c.getContext('2d'),W,H,fogo=[],fum=[],fag=[];
+ function sprite(a,b){var s=document.createElement('canvas');s.width=s.height=128;var g=s.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,a);r.addColorStop(1,b);g.fillStyle=r;g.fillRect(0,0,128,128);return s}
+ var S=[sprite('rgba(255,215,90,.9)','rgba(255,150,0,0)'),sprite('rgba(255,120,0,.8)','rgba(255,60,0,0)'),sprite('rgba(220,40,0,.7)','rgba(150,10,0,0)')];
+ var F=sprite('rgba(190,175,170,.22)','rgba(150,140,140,0)');
+ function size(){W=c.width=innerWidth;H=c.height=c.clientHeight}
+ addEventListener('resize',size);size();
+ var r=function(a,b){return a+Math.random()*(b-a)};
+ function nFogo(p){p.x=r(-20,W+20);p.y=H+r(0,30);p.t=0;p.v=r(.012,.024);p.s=r(34,78);p.vy=r(1.1,2.7);p.f=r(0,6.3);return p}
+ function nFum(p,i){p.lado=i%2;p.x=p.lado?W-r(-10,45):r(-10,45);p.y=H+r(0,60);p.t=0;p.v=r(.0022,.0042);p.s=r(90,170);p.vy=r(1,2);p.f=r(0,6.3);return p}
+ function nFag(p){p.x=r(0,W);p.y=H-r(0,50);p.t=0;p.v=r(.005,.013);p.s=r(1,2.6);p.vy=r(1.2,3.4);p.f=r(0,6.3);return p}
+ var n=Math.min(150,Math.round(W/5)+40),i,p;
+ for(i=0;i<n;i++){p=nFogo({});p.t=Math.random();fogo.push(p)}
+ for(i=0;i<48;i++){p=nFum({},i);p.t=Math.random();p.y=H-p.t*H;fum.push(p)}
+ for(i=0;i<34;i++){p=nFag({});p.t=Math.random();p.y-=p.t*H*.4;fag.push(p)}
+ var ant=0;
+ function quadro(ts){
+  requestAnimationFrame(quadro);
+  if(ts-ant<32)return;ant=ts;
+  x.clearRect(0,0,W,H);
+  x.globalCompositeOperation='source-over';
+  fum.forEach(function(p,i){
+   p.t+=p.v;p.y-=p.vy*1.6;p.f+=.02;p.x+=Math.sin(p.f)*.7+(p.lado?-.12:.12);
+   if(p.t>=1)nFum(p,i);
+   var s=p.s*(.7+p.t*1.6);x.globalAlpha=Math.sin(p.t*Math.PI)*.6;x.drawImage(F,p.x-s/2,p.y-s/2,s,s);
+  });
+  x.globalCompositeOperation='lighter';
+  fogo.forEach(function(p){
+   p.t+=p.v;p.y-=p.vy;p.f+=.12;p.x+=Math.sin(p.f)*.9;
+   if(p.t>=1)nFogo(p);
+   var s=p.s*(1-p.t*.75),k=p.t<.3?0:p.t<.6?1:2;
+   x.globalAlpha=(1-p.t)*.75;x.drawImage(S[k],p.x-s/2,p.y-s*.8,s,s*1.6);
+  });
+  fag.forEach(function(p){
+   p.t+=p.v;p.y-=p.vy;p.f+=.07;p.x+=Math.sin(p.f);
+   if(p.t>=1)nFag(p);
+   x.globalAlpha=1-p.t;x.fillStyle=p.t<.5?'#ffc04a':'#ff5a14';x.beginPath();x.arc(p.x,p.y,p.s,0,6.3);x.fill();
+  });
+  x.globalAlpha=1;
+ }
+ requestAnimationFrame(quadro);
+})();
+</script>
+</body>
+</html>
